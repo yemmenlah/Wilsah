@@ -1227,29 +1227,27 @@ async function saveCategoriesConfig() {
             alert("Textes mis à jour sur le Cloud ✅");
         }
 
-        function saveSiteSettings() {
-            siteTexts.whatsapp = document.getElementById('confWhatsapp').value.trim() || "213550000000";
-            siteTexts.brandName = document.getElementById('confBrandName').value.trim() || "Wislah - وصلة";
-            siteTexts.fbLink = document.getElementById('confFbLink').value.trim() || "https://facebook.com";
-            siteTexts.igLink = document.getElementById('confIgLink').value.trim() || "https://instagram.com";
-            siteTexts.liLink = document.getElementById('confLiLink').value.trim() || "https://linkedin.com";
-            
-            supabaseConfig.url = document.getElementById('confSupabaseUrl').value.trim();
-            supabaseConfig.key = document.getElementById('confSupabaseKey').value.trim();
-            localStorage.setItem('wislah_supabase_conf', JSON.stringify(supabaseConfig));
+        
+async function saveSiteSettings() {
+    siteTexts.whatsapp = document.getElementById('confWhatsapp').value.trim() || "213550000000";
+    siteTexts.brandName = document.getElementById('confBrandName').value.trim() || "Wislah - وصلة";
 
-            if (supabaseConfig.url && supabaseConfig.key) {
-                try {
-                    supabaseClient = supabase.createClient(supabaseConfig.url, supabaseConfig.key);
-                } catch (e) {
-                    console.error("Supabase init error:", e);
-                }
-            }
+    siteTexts.fbLink = document.getElementById('confFbLink').value.trim() || "https://facebook.com";
+    siteTexts.igLink = document.getElementById('confIgLink').value.trim() || "https://instagram.com";
+    siteTexts.liLink = document.getElementById('confLiLink').value.trim() || "https://linkedin.com";
 
-            saveCloudData();
-            applySiteTexts();
-            alert("Paramètres et connexion Supabase enregistrés avec succès ✅");
-        }
+    const saved = await saveCloudData();
+
+    if (!saved) {
+        alert("Échec de sauvegarde des paramètres !");
+        return;
+    }
+
+    applySiteTexts();
+
+    alert("Liens des réseaux sociaux enregistrés avec succès ✅");
+}
+
 
         initApp();
     </script>
