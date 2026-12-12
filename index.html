@@ -304,7 +304,7 @@
                             <input type="text" id="apSizesPrices" placeholder="Ex: 30ml:120, 50ml:180, 100ml:250" style="border: 2px solid var(--purple);">
                         </div>
                         <div style="display:grid; grid-template-columns: 1fr; gap:10px;">
-                            <div class="form-group"><label>Photo du produit (URL ou Fichier)</label><input type="file" id="apImgFile" accept="image/*"></div>
+                            <div class="form-group"><label>Photo du produit (URL ou Fichier)</label><input type="file" id="apImgFile" accept="image/*" multiple></div>
                             <div class="form-group"><label>Description technique</label><textarea id="apDesc" rows="2" placeholder="Détails du produit..."></textarea></div>
                         </div>
                         <button onclick="saveAdminProduct()" style="background:var(--purple); color:white; border:none; padding:11px 22px; border-radius:10px; font-weight:800; cursor:pointer;">Enregistrer sur Supabase 💾</button>
